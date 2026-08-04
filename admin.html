@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme Studio — Admin</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="admin.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-title">
+      <span class="mark">AR<span>.</span></span>
+      <div>
+        <h1>Theme Studio</h1>
+        <p>Palettes and typography for the Ana Rivas template</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="status" id="status" role="status">Saved</span>
+      <a class="btn btn-ghost" href="index.html" id="openSite" target="_blank" rel="noopener">Open site ↗</a>
+      <button type="button" class="btn btn-ghost" id="exportBtn">Export CSS</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+      <button type="button" class="btn btn-primary" id="saveBtn">Save changes</button>
+    </div>
+  </header>
+
+  <div class="banner" id="storageBanner" hidden>
+    <strong>This browser blocks storage on <code>file://</code>.</strong>
+    Your work still travels: <em>Open site</em> carries the theme in the link, and
+    saving keeps it in this page's own URL, so a reload or bookmark restores it.
+    For real persistence, serve the folder over <code>http://</code> or paste
+    <em>Export CSS</em> into <code>styles.css</code>.
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Theme sections">
+    <button role="tab" id="tab-light" aria-controls="panel-light" aria-selected="true" class="tab is-active" type="button">
+      <span class="tab-dot dot-light"></span> Light palette
+      <span class="tab-flag" id="flag-light" title="Unsaved changes in this section" hidden></span>
+    </button>
+    <button role="tab" id="tab-dark" aria-controls="panel-dark" aria-selected="false" class="tab" type="button">
+      <span class="tab-dot dot-dark"></span> Dark palette
+      <span class="tab-flag" id="flag-dark" title="Unsaved changes in this section" hidden></span>
+    </button>
+    <button role="tab" id="tab-type" aria-controls="panel-type" aria-selected="false" class="tab" type="button">
+      <span class="tab-dot dot-type">Aa</span> Typography
+      <span class="tab-flag" id="flag-fonts" title="Unsaved changes in this section" hidden></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ---------- Light palette ---------- -->
+    <section class="panel is-active" id="panel-light" role="tabpanel" aria-labelledby="tab-light">
+      <div class="editor">
+        <div class="card">
+          <div class="card-head">
+            <h2>Saved palettes</h2>
+            <span class="count" id="count-light"></span>
+          </div>
+          <input type="search" class="search" id="search-light" placeholder="Search palettes…" aria-label="Search palettes">
+          <div class="library" id="palettes-light"></div>
+          <div class="add-row">
+            <input type="text" id="newname-light" placeholder="Name this palette…" aria-label="New palette name">
+            <button type="button" class="btn btn-ghost" data-save-palette="light">Save current</button>
+          </div>
+          <p class="hint" id="hint-light" hidden>The colors you're editing don't match any saved palette — name them above to keep them.</p>
+          <p class="card-note">Saving stores both the light <em>and</em> dark colors together.</p>
+        </div>
+
+        <div class="card">
+          <h2>Light colors</h2>
+          <p class="card-note">Five tokens drive <code>:root[data-theme="light"]</code>. Hairlines and buttons are derived from them.</p>
+          <div class="fields" id="fields-light"></div>
+        </div>
+
+        <div class="card">
+          <h2>Contrast</h2>
+          <p class="card-note">WCAG contrast ratios for the pairings that carry text.</p>
+          <div class="contrast" id="contrast-light"></div>
+        </div>
+      </div>
+
+      <aside class="preview">
+        <div class="preview-head">
+          <h2>Preview</h2>
+          <span class="preview-head-right">
+            <span class="dirty-chip" hidden>Unsaved edits</span>
+            <span class="preview-tag">Light</span>
+          </span>
+        </div>
+        <div class="preview-frame">
+          <iframe title="Template preview, light mode" src="index.html" data-preview="light"></iframe>
+        </div>
+        <p class="preview-note">Live render of <code>index.html</code> — scroll it like the real page.</p>
+      </aside>
+    </section>
+
+    <!-- ---------- Dark palette ---------- -->
+    <section class="panel" id="panel-dark" role="tabpanel" aria-labelledby="tab-dark" hidden>
+      <div class="editor">
+        <div class="card">
+          <div class="card-head">
+            <h2>Saved palettes</h2>
+            <span class="count" id="count-dark"></span>
+          </div>
+          <input type="search" class="search" id="search-dark" placeholder="Search palettes…" aria-label="Search palettes">
+          <div class="library" id="palettes-dark"></div>
+          <div class="add-row">
+            <input type="text" id="newname-dark" placeholder="Name this palette…" aria-label="New palette name">
+            <button type="button" class="btn btn-ghost" data-save-palette="dark">Save current</button>
+          </div>
+          <p class="hint" id="hint-dark" hidden>The colors you're editing don't match any saved palette — name them above to keep them.</p>
+          <p class="card-note">Saving stores both the light <em>and</em> dark colors together.</p>
+        </div>
+
+        <div class="card">
+          <h2>Dark colors</h2>
+          <p class="card-note">Five tokens drive <code>:root[data-theme="dark"]</code>, used by the toggle and by <code>prefers-color-scheme</code>.</p>
+          <div class="fields" id="fields-dark"></div>
+        </div>
+
+        <div class="card">
+          <h2>Contrast</h2>
+          <p class="card-note">WCAG contrast ratios for the pairings that carry text.</p>
+          <div class="contrast" id="contrast-dark"></div>
+        </div>
+      </div>
+
+      <aside class="preview">
+        <div class="preview-head">
+          <h2>Preview</h2>
+          <span class="preview-head-right">
+            <span class="dirty-chip" hidden>Unsaved edits</span>
+            <span class="preview-tag">Dark</span>
+          </span>
+        </div>
+        <div class="preview-frame">
+          <iframe title="Template preview, dark mode" src="index.html" data-preview="dark"></iframe>
+        </div>
+        <p class="preview-note">Live render of <code>index.html</code> — scroll it like the real page.</p>
+      </aside>
+    </section>
+
+    <!-- ---------- Typography ---------- -->
+    <section class="panel" id="panel-type" role="tabpanel" aria-labelledby="tab-type" hidden>
+      <div class="editor">
+        <div class="card">
+          <div class="card-head">
+            <h2>Font library</h2>
+            <span class="count" id="count-fonts"></span>
+          </div>
+          <input type="search" class="search" id="search-fonts" placeholder="Search fonts…" aria-label="Search fonts">
+
+          <label class="switch">
+            <input type="checkbox" id="sameFont">
+            <span>Headings use the body font</span>
+          </label>
+
+          <div class="library" id="fonts"></div>
+
+          <div class="add-font">
+            <input type="text" id="fontName" placeholder="Name, e.g. Inter" aria-label="Font name">
+            <input type="text" id="fontStack" placeholder='CSS stack, e.g. Inter, system-ui, sans-serif' aria-label="CSS font stack">
+            <button type="button" class="btn btn-ghost" id="addFont">Add font</button>
+          </div>
+          <p class="card-note" id="fontError" role="alert"></p>
+          <p class="card-note">Any stack the browser can resolve works — installed families, or a webfont you load yourself.</p>
+        </div>
+
+        <div class="card">
+          <h2>Specimen</h2>
+          <div class="specimen">
+            <p class="specimen-eyebrow" id="specHeading">Brand Designer · Based in Mexico City</p>
+            <p class="specimen-display" id="specDisplay">I build brands that people actually remember.</p>
+            <p class="specimen-body" id="specBody">
+              Identity systems, visual direction and packaging for founders who
+              care about the details. Ten years, forty-plus brands, one
+              obsession: clarity. 0123456789
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="preview">
+        <div class="preview-head">
+          <h2>Preview</h2>
+          <span class="dirty-chip" hidden>Unsaved edits</span>
+          <div class="segmented" role="group" aria-label="Preview mode">
+            <button type="button" class="seg is-active" data-mode="light">Light</button>
+            <button type="button" class="seg" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="preview-frame">
+          <iframe title="Template preview, typography" src="index.html" data-preview="light"></iframe>
+        </div>
+        <p class="preview-note">Live render of <code>index.html</code> — scroll it like the real page.</p>
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- ---------- Export dialog ---------- -->
+  <div class="modal" id="exportModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <header class="modal-head">
+        <h2 id="exportTitle">Export CSS</h2>
+        <button type="button" class="icon-btn" id="exportClose" aria-label="Close">✕</button>
+      </header>
+      <p class="card-note">
+        Paste this at the end of <code>styles.css</code> to bake the theme in as the
+        default — no dashboard, no storage, no URL parameter required.
+      </p>
+      <textarea id="exportCss" readonly spellcheck="false" rows="18"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="copyBtn">Copy to clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

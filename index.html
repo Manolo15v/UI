@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Rivas — Brand Designer</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Runs before paint so a saved theme doesn't flash the wrong colors. -->
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="#" class="logo">AR<span>.</span></a>
+    <div class="nav-right">
+      <nav>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="admin.html" class="admin-link">Theme</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-light" aria-hidden="true">☾</span>
+        <span class="icon-dark" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <p class="eyebrow">Brand Designer · Based in Mexico City</p>
+      <h1>I build brands that people actually remember.</h1>
+      <p class="lead">
+        Identity systems, visual direction and packaging for founders who care
+        about the details. Ten years, forty-plus brands, one obsession: clarity.
+      </p>
+      <a href="#work" class="btn">See selected work</a>
+    </section>
+
+    <section id="work" class="section">
+      <h2 class="section-title">Selected Work</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="thumb thumb-1"></div>
+          <h3>Nube Coffee</h3>
+          <p class="meta">Identity · Packaging · 2025</p>
+          <p>A specialty roaster rebuilt around a single mark that works from a bean bag to a storefront.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb thumb-2"></div>
+          <h3>Forma Studio</h3>
+          <p class="meta">Visual Identity · Web · 2024</p>
+          <p>An architecture practice given a typographic system as structural as the buildings.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb thumb-3"></div>
+          <h3>Vera Botanicals</h3>
+          <p class="meta">Naming · Identity · Packaging · 2024</p>
+          <p>Skincare for sensitive skin — a palette and voice that feel like relief, not marketing.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb thumb-4"></div>
+          <h3>Ritmo Festival</h3>
+          <p class="meta">Art Direction · Campaign · 2023</p>
+          <p>A modular poster system that let 60 events share one unmistakable look.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb thumb-5"></div>
+          <h3>Halo Fintech</h3>
+          <p class="meta">Brand Strategy · Identity · 2023</p>
+          <p>Turning a cold banking product into something a twenty-two-year-old would trust.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb thumb-6"></div>
+          <h3>Casa Mora</h3>
+          <p class="meta">Identity · Signage · 2022</p>
+          <p>A boutique hotel identity drawn from the tilework of the building itself.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="services" class="section section-alt">
+      <h2 class="section-title">What I Do</h2>
+      <div class="grid grid-3">
+        <div class="service">
+          <span class="num">01</span>
+          <h3>Brand Strategy</h3>
+          <p>Positioning, naming, messaging and the audit work that makes the design decisions obvious later.</p>
+        </div>
+        <div class="service">
+          <span class="num">02</span>
+          <h3>Visual Identity</h3>
+          <p>Logo systems, type, color, art direction and a guideline document your team will actually open.</p>
+        </div>
+        <div class="service">
+          <span class="num">03</span>
+          <h3>Packaging &amp; Print</h3>
+          <p>Structural and surface design taken all the way through to press-ready files and supplier handoff.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="about-photo"></div>
+      <div class="about-text">
+        <h2 class="section-title">About</h2>
+        <p>
+          I'm Ana — a brand designer working with independent studios, food and
+          drink makers, and early-stage teams. I started in print, moved through
+          agency life, and now run a small practice where I do the work myself.
+        </p>
+        <p>
+          Every project starts the same way: a long conversation, a lot of
+          questions, and a promise that nothing ships until it's clear what the
+          brand is for.
+        </p>
+        <ul class="facts">
+          <li><strong>10+</strong> years designing</li>
+          <li><strong>40+</strong> brands shipped</li>
+          <li><strong>3</strong> design awards</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2 class="section-title">Let's work together</h2>
+      <p class="lead">Taking on new projects from September. Tell me what you're building.</p>
+      <form>
+        <label>
+          Name
+          <input type="text" name="name" placeholder="Your name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@company.com" required>
+        </label>
+        <label>
+          Project
+          <textarea name="message" rows="5" placeholder="A few lines about the brand and the timeline." required></textarea>
+        </label>
+        <button type="submit" class="btn">Send message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Ana Rivas. All rights reserved.</p>
+    <ul class="social">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Behance</a></li>
+      <li><a href="#">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
